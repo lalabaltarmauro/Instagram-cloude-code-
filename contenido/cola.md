@@ -2,7 +2,7 @@
 
 ## Usados
 - 01 La Tierra gira (evergreen)
-- 02 Cielo azul (evergreen)
+- 02 Cielo azul (evergreen) — publicado en IG 2026-11-25
 - 03 Sol como pelota de fútbol (evergreen)
 - 04 Posible planeta enano 2026 ED138 (hallazgo, sem. 18-nov-2026)
 - 05 ¿Y si desapareciera la Luna? (curiosidad)

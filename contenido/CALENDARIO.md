@@ -8,7 +8,7 @@ Las semanas se agregan abajo automáticamente.
 
 ## Semana del 23 de noviembre de 2026 (renderizados)
 - Lunes — 04 Posible planeta enano 2026 ED138 (hallazgo)
-- Miércoles — 02 ¿Por qué el cielo es azul? (curiosidad)
+- Miércoles — 02 ¿Por qué el cielo es azul? (curiosidad) — PUBLICADO 2026-11-25 en IG (https://www.instagram.com/fisicacosmica/reel/DgKmVcCNykN/)
 - Viernes — 03 Si el Sol fuera una pelota de fútbol (curiosidad)
 - Sábado/Domingo — 05 ¿Qué pasaría si desapareciera la Luna? (curiosidad)
 - 01 La Tierra gira queda de reserva (ya aprobado).
