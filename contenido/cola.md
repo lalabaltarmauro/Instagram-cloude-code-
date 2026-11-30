@@ -5,7 +5,7 @@
 - 02 Cielo azul (evergreen) — publicado en IG 2026-11-25
 - 03 Sol como pelota de fútbol (evergreen)
 - 04 Posible planeta enano 2026 ED138 (hallazgo, sem. 18-nov-2026)
-- 05 ¿Y si desapareciera la Luna? (curiosidad)
+- 05 ¿Y si desapareciera la Luna? (curiosidad) — publicado en IG 2026-11-30
 
 ## Candidatos de hallazgos (semana del 18-nov-2026) — sin verificar a fondo
 - Posible planeta enano más allá de Plutón, 2026 ED138 (ScienceDaily, 14 nov) — "potencialmente"; verificar si está confirmado

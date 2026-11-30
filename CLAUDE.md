@@ -14,4 +14,4 @@ Cuenta de Instagram Reels / YouTube Shorts de astronomía y física. Todo en esp
 - Publicación (decisión del dueño, 2026-11-20): se publica SOLO en Instagram `@fisicacosmica` sin pedir OK, pero únicamente si el video pasó la verificación (2 fuentes, "posible" donde corresponda, frames revisados). Si algo falla: no publicar y avisar.
 - Aviso previo: cada video nuevo se le manda al dueño apenas se renderiza (domingo) para que lo vea antes del día de publicación (lun/mié/vie/sáb-dom). Si responde "cancelar"/"no subas X", no se publica.
 - Cómo se publica hoy: Chrome en la PC del dueño (instagram.com logueado) con video comprimido < 10 MB. Objetivo pendiente: armar y publicar todo desde el entorno remoto de Composio (ffmpeg vía imageio-ffmpeg, edge-tts y API NASA ya probados ahí) para que corra sin la PC.
-- Ya publicado: 04 (planeta enano 2026 ED138) el 2026-11-20; 02 (cielo azul) el 2026-11-25. Perfil: foto PERFIL-FINAL.png, nombre "Universo en 1 Minuto", bio cargada.
+- Ya publicado: 04 (planeta enano 2026 ED138) el 2026-11-20; 02 (cielo azul) el 2026-11-25; 05 (sin Luna) el 2026-11-30. Perfil: foto PERFIL-FINAL.png, nombre "Universo en 1 Minuto", bio cargada.
