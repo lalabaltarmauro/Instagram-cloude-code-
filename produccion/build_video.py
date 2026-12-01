@@ -7,18 +7,33 @@ Gratis: imágenes NASA (images-api.nasa.gov), voz es-AR con edge-tts, edición c
 Salida: produccion/salida/<id>.mp4 (+ <id>-contactos.png para revisar las imágenes).
 Spec: ver produccion/README.md
 """
-import asyncio, json, os, subprocess, sys, shutil, textwrap, urllib.parse, urllib.request
+import asyncio, json, os, re, subprocess, sys, shutil, textwrap, urllib.parse, urllib.request
 from pathlib import Path
 from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache"
 OUT = ROOT / "salida"
-FONT_SRC = Path("C:/Windows/Fonts/arialbd.ttf")
+FUENTES = [os.environ.get("UNIVERSO_FUENTE"),
+           "C:/Windows/Fonts/arialbd.ttf",
+           "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+           "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
+FONT_SRC = next((Path(f) for f in FUENTES if f and Path(f).is_file()), None)
 W, H, FPS = 1080, 1920, 30
 
 
+def ffmpeg_exe():
+    """ffmpeg del PATH; en la nube, el que trae el paquete imageio-ffmpeg."""
+    exe = shutil.which("ffmpeg")
+    if exe:
+        return exe
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
 def run(cmd, **kw):
+    if cmd[0] == "ffmpeg":
+        cmd = [ffmpeg_exe(), *cmd[1:]]
     r = subprocess.run(cmd, capture_output=True, text=True, **kw)
     if r.returncode:
         raise RuntimeError(f"{cmd[0]} falló:\n{r.stderr[-1500:]}")
@@ -95,8 +110,15 @@ async def tts(text, voice, rate, out_mp3):
 
 
 def duration(path):
-    return float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
-                      "-of", "csv=p=0", str(path)]).strip())
+    if shutil.which("ffprobe"):
+        return float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                          "-of", "csv=p=0", str(path)]).strip())
+    # imageio-ffmpeg no trae ffprobe: leer la duración de la salida de ffmpeg
+    r = subprocess.run([ffmpeg_exe(), "-i", str(path)], capture_output=True, text=True, errors="replace")
+    m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", r.stderr)
+    if not m:
+        raise RuntimeError(f"No pude leer la duración de {path}")
+    return int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3])
 
 
 def wrap(text, width):
@@ -104,6 +126,8 @@ def wrap(text, width):
 
 
 def build(spec_path):
+    if FONT_SRC is None:
+        raise RuntimeError("No encontré una fuente en negrita: definí UNIVERSO_FUENTE con la ruta a un .ttf")
     spec = json.loads(Path(spec_path).read_text(encoding="utf-8"))
     vid = spec["id"]
     work = ROOT / "tmp" / vid
