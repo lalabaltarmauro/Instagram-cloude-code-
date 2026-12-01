@@ -1,6 +1,6 @@
 # Universo en la nube (sin la PC)
 
-La rutina "Universo en la nube" corre domingo, lunes, miércoles y viernes a las 13:00 UTC y sigue esta guía.
+La rutina "Universo en la nube" corre domingo, lunes, miércoles y viernes a las 21:00 UTC (18:00 en Argentina) y sigue esta guía.
 Rama de trabajo: `claude/contenido-astronomia` (hacer `git checkout` y `git pull` antes de nada; commit y push al terminar, sin forzar).
 Este repositorio es público: nunca guardar claves, IDs de cuentas, enlaces temporales ni datos personales.
 
